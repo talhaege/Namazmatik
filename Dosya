@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namazmatik Sayaç 🕋</title>
+    
+    <style>
+        /* CSS: Telefon Boyutuna Duyarlı Tasarım */
+        body {
+            /* Ekranın tamamını kaplar ve her şeyi ortalar */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; 
+            margin: 0;
+            background-color: #333333; /* Koyu arka plan */
+        }
+
+        .container {
+            /* Telefon ekranının büyük bir bölümünü kaplar */
+            background: #1e1e1e; 
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            width: 95vw; /* Ekran genişliğinin %95'i */
+            height: 95vh; /* Ekran yüksekliğinin %95'i */
+            max-width: 500px;
+            max-height: 800px;
+            justify-content: space-around; /* Elemanlar arasında eşit boşluk bırakır */
+        }
+
+        h1 {
+            color: #f0f0f0;
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 8vw; /* Ekran genişliğine göre boyut */
+            max-font-size: 30px;
+            text-transform: uppercase;
+        }
+
+        .sayaç-değeri {
+            /* DEVASA SAYI BOYUTU (EKRAN YÜKSEKLİĞİNE DUYARLI) */
+            font-size: 30vh; 
+            font-weight: bold;
+            color: #4CAF50; /* Yeşil sayaç rengi */
+            text-align: center;
+            line-height: 1; 
+            width: 100%;
+        }
+
+        .ana-btn {
+            /* BÜYÜK TIKLAMA BUTONU */
+            padding: 40px 0; 
+            font-size: 10vw; 
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            width: 90%; 
+            transition: background-color 0.1s;
+            touch-action: manipulation; /* Mobil performansı artırır */
+        }
+
+        .ana-btn:active {
+            /* Tıklama sırasında renk değişimi */
+            background-color: #388e3c;
+        }
+
+        .sıfırla-btn {
+            /* SIFIRLAMA BUTONU */
+            padding: 15px 30px;
+            font-size: 6vw;
+            cursor: pointer;
+            background-color: #ff9800; /* Turuncu renk */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            width: 60%;
+            max-width: 250px;
+        }
+
+        .sıfırla-btn:active {
+            background-color: #e68900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NAMAZMATİK</h1>
+        
+        <button id="tıklaBtn" class="ana-btn">Tıkla!</button>
+
+        <div id="sayı" class="sayaç-değeri">0</div>
+
+        <button id="sıfırlaBtn" class="sıfırla-btn">Sıfırla</button>
+    </div>
+
+    <script>
+        // JAVASCRIPT: Sayma ve Sıfırlama İşlevi
+        const sayıElementi = document.getElementById('sayı');
+        const tıklaButonu = document.getElementById('tıklaBtn');
+        const sıfırlaButonu = document.getElementById('sıfırlaBtn');
+
+        let sayac = 0;
+
+        // Tıklama butonu dinleyicisi: Sayıyı 1 artırır
+        tıklaButonu.addEventListener('click', () => {
+            sayac++;
+            sayıElementi.textContent = sayac; // Ekrana yeni sayıyı yazdır
+        });
+
+        // Sıfırlama butonu dinleyicisi: Sayıyı 0 yapar
+        sıfırlaButonu.addEventListener('click', () => {
+            sayac = 0; // Sayacı sıfırla
+            sayıElementi.textContent = sayac; // Ekrana sıfırı yazdır
+        });
+    </script>
+</body>
+</html>
